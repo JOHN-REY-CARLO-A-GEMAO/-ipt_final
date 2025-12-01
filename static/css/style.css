@@ -1,0 +1,266 @@
+/* --- Core Theme & Layout --- */
+:root {
+    --primary-bg: #1a1a1a;
+    --secondary-bg: #2c2c2c;
+    --accent-color: #ff7f00; /* Vibrant Orange */
+    --text-color: #e0e0e0;
+    --border-color: #444;
+    --parchment-bg: #f5e8c8;
+    --parchment-text: #3a2d1a;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+body.day-mode {
+    --primary-bg: #f4f4f4;
+    --secondary-bg: #ffffff;
+    --text-color: #333;
+    --border-color: #ddd;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: rgba(26, 26, 26, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+header h1 {
+    color: var(--accent-color);
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 0 1rem;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.3s;
+}
+
+.nav-links a:hover {
+    border-bottom: 2px solid var(--accent-color);
+}
+
+#theme-toggle, #sound-toggle {
+    background: var(--accent-color);
+    color: var(--primary-bg);
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+    margin-left: 10px;
+}
+
+#sound-toggle:disabled {
+    background: var(--border-color);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: url('https://source.unsplash.com/random/1600x900/?naruto') no-repeat center center/cover;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: 4rem;
+    color: var(--accent-color);
+}
+
+/* --- Game Gallery --- */
+.game-gallery {
+    padding: 4rem 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.game-card {
+    background-color: transparent;
+    height: 250px;
+    perspective: 1000px;
+    border-radius: 10px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.game-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.card-front {
+    background-color: var(--secondary-bg);
+}
+
+.card-back {
+    background-color: var(--parchment-bg);
+    color: var(--parchment-text);
+    transform: rotateY(180deg);
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+.card-back h4 {
+    color: var(--accent-color);
+    margin-top: 10px;
+}
+
+.card-back p {
+    margin: 5px 0;
+}
+
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+/* --- Interactive Elements --- */
+
+/* Scroll Progress Bar */
+#scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent-color);
+    width: 0%;
+    z-index: 1001;
+    transition: width 0.1s linear;
+}
+
+/* Custom Cursor */
+#cursor {
+    width: 25px;
+    height: 25px;
+    background-image: url('https://img.icons8.com/ios-filled/50/ff7f00/kunai.png'); /* Placeholder Kunai icon */
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+body {
+    cursor: none;
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease-out;
+}
+
+.hand-seals {
+    width: 100px;
+    height: 100px;
+    background-image: url('https://i.imgur.com/8Zg7a7A.png'); /* Hand seal sprite sheet */
+    background-repeat: no-repeat;
+    animation: seal-animation 1.2s steps(12) infinite;
+}
+
+@keyframes seal-animation {
+    from { background-position: 0 0; }
+    to { background-position: -1200px 0; }
+}
+
+/* Scroll Animations */
+.game-card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.game-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}

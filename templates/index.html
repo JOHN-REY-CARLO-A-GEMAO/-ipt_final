@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h2>Welcome, Shinobi</h2>
+        <p>Explore a collection of original game concepts inspired by the world of Naruto.</p>
+    </div>
+</section>
+
+<section id="games" class="game-gallery">
+    <div class="container">
+        <h2>Game Concepts</h2>
+        <div class="gallery-grid">
+            {% for game in games %}
+            <div class="game-card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <h3>{{ game.title }}</h3>
+                        <p class="genre">{{ game.genre }}</p>
+                    </div>
+                    <div class="card-back">
+                        <h4>Gameplay Loop</h4>
+                        <p>{{ game.gameplay_loop }}</p>
+                        <h4>Key Mechanics</h4>
+                        <p>{{ game.key_mechanics }}</p>
+                        <h4>Progression System</h4>
+                        <p>{{ game.progression_system }}</p>
+                        <h4>Naruto Twist</h4>
+                        <p>{{ game.naruto_twist }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
